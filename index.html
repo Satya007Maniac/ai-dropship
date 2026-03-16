@@ -13,9 +13,11 @@
             --text-muted: #475569; /* Soft slate for secondary text */
             --accent: #3b82f6; /* Calm, trustworthy blue */
             --accent-hover: #2563eb;
-            --secondary: #0ea5e9; /* Soft sky blue */
-            --border-light: rgba(0, 0, 0, 0.08); /* Soft borders */
+            --cta: #f97316; /* High-converting Orange */
+            --cta-hover: #ea580c;
+            --border-light: rgba(0, 0, 0, 0.08); 
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
         body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
         
@@ -36,7 +38,7 @@
         /* Buttons */
         .btn {
             display: inline-block;
-            background-color: #f97316; /* High-converting Orange */
+            background-color: var(--cta);
             color: #fff;
             padding: 20px 40px;
             font-size: 1.25rem;
@@ -52,10 +54,28 @@
             width: 100%;
             max-width: 450px;
         }
-        .btn:hover { background-color: #ea580c; transform: translateY(-2px); box-shadow: 0 15px 20px -3px rgba(249, 115, 22, 0.4); }
+        .btn:hover { background-color: var(--cta-hover); transform: translateY(-2px); box-shadow: 0 15px 20px -3px rgba(249, 115, 22, 0.4); }
         .guarantee-text { font-size: 0.875rem; margin-top: 12px; color: var(--text-muted); }
 
-        /* Hero Terminal Effect (Light Mode Variant) */
+        /* WarriorPlus Button Custom Style */
+        .wplus-btn { display: inline-block; transition: transform 0.2s ease; margin-top: 10px; }
+        .wplus-btn:hover { transform: translateY(-3px); }
+        .wplus-btn img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.3); }
+
+        /* Images */
+        .content-image {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.2);
+            margin: 40px auto;
+            display: block;
+            border: 4px solid #fff;
+            object-fit: cover;
+        }
+
+        /* Terminal Display */
         .terminal {
             background: #ffffff;
             border-radius: 12px;
@@ -73,17 +93,9 @@
         .typing-text { color: var(--accent); font-size: 1.1rem; border-right: 2px solid var(--accent); white-space: pre-wrap; animation: blink 1s step-end infinite; }
         @keyframes blink { 50% { border-color: transparent; } }
 
-        /* Grid Cards */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
-        .card { background: var(--bg-card); padding: 30px; border-radius: 16px; border: 1px solid var(--border-light); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); transition: transform 0.2s ease, box-shadow 0.2s ease;}
-        .card:hover { transform: translateY(-3px); box-shadow: 0 12px 20px -5px rgba(0,0,0,0.05); }
-        .card h3 { color: var(--text-main); margin-bottom: 15px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px;}
-        .card p { margin-bottom: 0; font-size: 1rem; }
-        .icon-wrapper { background: rgba(59, 130, 246, 0.1); color: var(--accent); padding: 10px; border-radius: 8px; }
-
         /* Offer Box */
         .offer-box {
-            background: linear-gradient(145deg, #e0f2fe, #dcfce7); /* Light blue to light green */
+            background: linear-gradient(145deg, #e0f2fe, #dcfce7);
             border: 2px solid var(--accent);
             border-radius: 20px;
             padding: 50px;
@@ -97,12 +109,20 @@
         .price-strike { text-decoration: line-through; color: var(--text-muted); font-size: 1.5rem; }
         .price-final { font-size: 4rem; font-weight: 900; color: var(--text-main); line-height: 1; margin: 10px 0 30px 0; }
 
-        /* Timeline & Stack */
+        /* Grid */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+        .card { background: var(--bg-card); padding: 30px; border-radius: 16px; border: 1px solid var(--border-light); transition: transform 0.2s ease, box-shadow 0.2s ease;}
+        .card:hover { transform: translateY(-3px); box-shadow: 0 12px 20px -5px rgba(0,0,0,0.05); }
+        .card h3 { color: var(--text-main); margin-bottom: 15px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px;}
+        .icon-wrapper { background: rgba(59, 130, 246, 0.1); color: var(--accent); padding: 10px; border-radius: 8px; }
+
+        /* Timeline */
         .timeline { position: relative; max-width: 800px; margin: 0 auto; padding-left: 30px; border-left: 2px solid #cbd5e1; text-align: left; }
         .timeline-step { position: relative; margin-bottom: 40px; }
         .timeline-step::before { content: ''; position: absolute; left: -39px; top: 0; width: 16px; height: 16px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2); }
         .timeline-time { font-weight: 800; color: var(--accent); font-size: 1.2rem; margin-bottom: 5px; text-transform: uppercase; }
         
+        /* Stack Comparison */
         .stack-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 800px; margin: 0 auto; text-align: left; }
         .stack-col { background: var(--bg-card); padding: 30px; border-radius: 16px; border: 1px solid var(--border-light); }
         .stack-col.free { border-color: var(--accent); position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08); background: #e0f2fe;}
@@ -110,20 +130,7 @@
         .stack-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border-light); }
         .stack-item:last-child { border-bottom: none; }
 
-        /* Images */
-        .content-image {
-            width: 100%;
-            max-width: 700px;
-            height: auto;
-            border-radius: 16px;
-            box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.2);
-            margin: 40px auto;
-            display: block;
-            border: 4px solid #fff;
-            object-fit: cover;
-        }
-
-        /* Legal Footer */
+        /* Legal Footer Styles (Small) */
         .legal-footer {
             max-width: 900px;
             margin: 0 auto;
@@ -147,79 +154,72 @@
             line-height: 1.6;
         }
 
-        /* Mobile Responsive */
         @media (max-width: 768px) {
             h1 { font-size: 2.2rem; }
             h2 { font-size: 2rem; }
             .grid-2, .stack-comparison { grid-template-columns: 1fr; }
             .offer-box { padding: 30px 20px; }
-            .terminal { font-size: 0.9rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <header class="section text-center" style="padding-top: 100px; border-bottom: none; background: linear-gradient(to bottom, #e0f2fe, #ecfdf5);">
         <div class="container">
-            <div class="badge">The 2026 E-Commerce Playbook</div>
+            <div class="badge">The 2026 AI E-Com Playbook</div>
             <h1>Stop Guessing.<br>Start <span class="highlight">Copy-Pasting.</span></h1>
-            <p style="max-width: 700px; margin: 0 auto; font-size: 1.25rem;">Unlock <span style="color: var(--text-main); font-weight: bold;">200+ exact AI prompts</span> and the hidden free tech stack we use to launch profitable, automated dropshipping micro-stores in <span style="color: var(--accent); font-weight: bold;">under 1 hour</span>. No $100/mo apps. No coding. No prior experience.</p>
+            <p style="max-width: 700px; margin: 0 auto; font-size: 1.25rem;">Unlock <span style="color: var(--text-main); font-weight: bold;">200+ exact AI prompts</span> and the hidden free tech stack we use to launch automated dropshipping micro-stores in <span style="color: var(--accent); font-weight: bold;">under 1 hour</span>.</p>
             
             <div class="terminal">
-                <div class="terminal-header">
-                    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-                </div>
+                <div class="terminal-header"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
                 <div style="color: var(--text-muted); margin-bottom: 10px;">> Running Prompt: "Find Untapped Viral Product"...</div>
                 <div id="typewriter" class="typing-text"></div>
             </div>
 
-            <a href="#checkout" class="btn">Get The Blueprint Now</a>
+            <a href="https://warriorplus.com/o2/buy/l8dyxd/s8y680/bkgzl9" class="wplus-btn">
+                <img src="https://warriorplus.com/o2/btn/fn100011001/l8dyxd/s8y680/460214" alt="Buy Now on WarriorPlus">
+            </a>
             <p class="guarantee-text">🔒 Secure Checkout • Instant Digital Access</p>
             
-            <img src="https://images.pexels.com/photos/6153354/pexels-photo-6153354.jpeg?auto=compress&cs=tinysrgb&w=800" alt="AI robotic hand working on a laptop for automated dropshipping" class="content-image" style="margin-top: 50px;" onerror="this.style.display='none'">
+            <!-- Hero Image: AI Working -->
+            <img src="https://images.pexels.com/photos/6153354/pexels-photo-6153354.jpeg?auto=compress&cs=tinysrgb&w=800" alt="AI robotic hand on laptop" class="content-image" style="margin-top: 50px;" onerror="this.style.display='none'">
         </div>
     </header>
 
-    <!-- THE PROBLEM / SOLUTION -->
+    <!-- PROBLEM/SOLUTION -->
     <section class="section bg-light">
         <div class="container">
             <h2 class="text-center">The Old Way of Dropshipping is <span style="color: #ef4444;">Dead</span>.</h2>
             <p class="text-center" style="max-width: 600px; margin: 0 auto 50px auto;">You don't need $2,000 in testing budget or an expensive team of copywriters and video editors anymore. AI leveled the playing field—if you know how to talk to it.</p>
-
+            
             <div class="grid-2">
                 <div class="card">
-                    <h3>
-                        <span class="icon-wrapper" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">❌</span> The Traditional Trap
-                    </h3>
+                    <h3><span class="icon-wrapper" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">❌</span> The Traditional Trap</h3>
                     <p>Spending weeks building a store, paying $150/month for plugins, guessing what products will sell, and burning money on Facebook ads that nobody clicks.</p>
                 </div>
                 <div class="card" style="border-color: var(--accent);">
-                    <h3>
-                        <span class="icon-wrapper" style="background: rgba(59, 130, 246, 0.1); color: var(--accent);">✅</span> The AI Advantage
-                    </h3>
+                    <h3><span class="icon-wrapper" style="background: rgba(59, 130, 246, 0.1); color: var(--accent);">✅</span> The AI Advantage</h3>
                     <p>Using our completely free tech stack and 200+ copy-paste prompts to find viral products, write conversion-optimized copy, and generate organic traffic videos in 60 minutes.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- THE 1-HOUR EXECUTION PLAN -->
+    <!-- PLAN -->
     <section class="section">
         <div class="container text-center">
-            <h2>The 1-Hour Execution Time</h2>
-            <p style="max-width: 600px; margin: 0 auto 50px auto;">Speed is your ultimate weapon. By utilizing our prompt library, you bypass the learning curve entirely. Here is what your first hour looks like:</p>
-
+            <h2>The 1-Hour Execution Plan</h2>
             <div class="timeline">
                 <div class="timeline-step">
-                    <div class="timeline-time">Minutes 0 - 15: The Discovery</div>
-                    <h3 style="margin-bottom: 10px; font-size: 1.3rem;">Run the "Viral Product Hunter" Prompt</h3>
-                    <p>Copy and paste our core discovery prompt into the free AI tool. It analyzes current TikTok trends, Amazon movers, and search volume to hand you a high-margin, low-competition product instantly.</p>
+                    <div class="timeline-time">Minutes 0 - 15: Discovery</div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.3rem;">Find Your Viral Product</h3>
+                    <p>Run the "Viral Product Hunter" Prompt to find high-margin, low-competition items instantly. No more guessing or scrolling endlessly through AliExpress.</p>
                 </div>
                 <div class="timeline-step">
-                    <div class="timeline-time">Minutes 15 - 45: The Store Build</div>
-                    <h3 style="margin-bottom: 10px; font-size: 1.3rem;">Deploy the "High-Converting Copy" Prompts</h3>
-                    <p>No staring at a blank page. Run the product details through our 5-part copy framework. The AI generates your product title, emotional hook descriptions, FAQs, and trust guarantees. Copy, paste, and your one-product store is live using the free hosting stack.</p>
+                    <div class="timeline-time">Minutes 15 - 45: Store Build</div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.3rem;">Generate Your Store Copy</h3>
+                    <p>Deploy our "High-Converting Copy" prompts. AI will automatically generate your product descriptions, persuasive bullet points, and an entire FAQ section.</p>
                 </div>
                 <div class="timeline-step">
                     <div class="timeline-time">Minutes 45 - 60: The Traffic Engine</div>
@@ -227,17 +227,17 @@
                     <p>Drop the final prompt into our recommended free video generator. It produces 5 unique short-form videos with viral hooks and AI voiceovers. Schedule the posts, sit back, and let the organic algorithm do the heavy lifting.</p>
                 </div>
             </div>
-            
-            <img src="https://images.pexels.com/photos/5076531/pexels-photo-5076531.jpeg?auto=compress&cs=tinysrgb&w=800" alt="E-commerce shopping cart and mobile dropshipping store" class="content-image" onerror="this.style.display='none'">
+            <!-- Timeline Image: Mobile Dropshipping -->
+            <img src="https://images.pexels.com/photos/5076531/pexels-photo-5076531.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mobile dropshipping shop" class="content-image" style="margin-top: 50px;" onerror="this.style.display='none'">
         </div>
     </section>
 
-    <!-- THE FREE TECH STACK -->
+    <!-- TECH STACK -->
     <section class="section bg-light">
         <div class="container text-center">
-            <h2>The "Zero-Cost" Tech Stack To Start With</h2>
-            <p style="max-width: 600px; margin: 0 auto 50px auto;">Gurus want you to buy their expensive software links. We don't. We hand you the exact list of hidden, free tools that can replace thousands of dollars in monthly subscriptions.</p>
-
+            <h2>The "Zero-Cost" Tech Stack</h2>
+            <p style="max-width: 600px; margin: 0 auto 50px auto;">Why pay for subscriptions when AI tools do it for free? Stop burning your profits on monthly software fees.</p>
+            
             <div class="stack-comparison">
                 <div class="stack-col">
                     <h3 style="color: #ef4444; font-size: 1.2rem; margin-bottom: 20px;">The "Guru" Stack</h3>
@@ -257,12 +257,13 @@
                     <div class="stack-item" style="font-weight: bold; color: var(--text-main); margin-top: 10px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 15px;"><span>First Month Cost:</span> <span style="color: var(--accent); font-size: 1.3rem;">$0.00</span></div>
                 </div>
             </div>
-
-            <img src="https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Laptop showing e-commerce store and online shopping concepts" class="content-image" style="margin-top: 50px;" onerror="this.style.display='none'">
+            
+            <!-- Stack Image: Laptop E-commerce -->
+            <img src="https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Laptop e-commerce setup" class="content-image" style="margin-top: 50px;" onerror="this.style.display='none'">
         </div>
     </section>
 
-    <!-- WHAT'S INSIDE -->
+    <!-- PLR BONUS -->
     <section class="section">
         <div class="container">
             <h2 class="text-center">Your New Unfair Advantage</h2>
@@ -287,27 +288,20 @@
                 </div>
             </div>
 
-            <!-- PLR BONUS BOX -->
             <div style="background: #fff7ed; border: 2px dashed #f97316; border-radius: 16px; padding: 40px; margin-top: 60px; text-align: center; box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.15);">
                 <h2 style="color: #ea580c; font-size: 2rem; margin-bottom: 15px;">🎁 BONUS: Full Private Label Rights (PLR) Included!</h2>
-                <p style="color: var(--text-main); font-size: 1.15rem; font-weight: 500; margin-bottom: 15px;">
-                    Want to sell digital products instead of physical ones? We've got you covered.
-                </p>
-                <p style="margin-bottom: 0;">
-                    When you grab this blueprint today, you also get <strong>Full Resale Rights</strong>. This means you can rebrand, edit, and resell this entire guide and prompt vault as your very own digital product. You keep <strong>100% of the profits</strong> from every sale you make. It's an instant digital product business, ready to launch!
-                </p>
+                <p style="color: var(--text-main); font-size: 1.15rem; font-weight: 500; margin-bottom: 15px;">Want to sell digital products instead of physical ones? We've got you covered.</p>
+                <p style="margin-bottom: 0;">When you grab this blueprint today, you also get <strong>Full Resale Rights</strong>. This means you can rebrand, edit, and resell this entire guide and prompt vault as your very own digital product. You keep <strong>100% of the profits</strong> from every sale you make. It's an instant digital product business, ready to launch!</p>
             </div>
-
         </div>
     </section>
 
-    <!-- OFFER STACK & PRICING -->
-    <section class="section bg-light">
+    <!-- PRICING -->
+    <section class="section bg-light" id="checkout">
         <div class="container">
             <div class="offer-box">
                 <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #f97316; color: #fff; padding: 5px 20px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;">LIMITED TIME OFFER</div>
                 <h2 class="text-center">Everything You Need to Launch Today</h2>
-                
                 <ul class="value-stack">
                     <li><span>The AI Dropshipping Blueprint (PDF Guide)</span> <span>$97</span></li>
                     <li><span>The Master Prompt Vault (200+ Prompts)</span> <span>$47</span></li>
@@ -315,46 +309,53 @@
                     <li><span>Bonus: 1-Hour Launch Checklist</span> <span>$19</span></li>
                     <li><span style="color: #ea580c; font-weight: bold;">Bonus: Full PLR Resell License</span> <span style="color: #ea580c;">$197</span></li>
                 </ul>
-
                 <div class="text-center">
                     <div class="price-strike">Total Value: $387</div>
                     <div class="price-final">$11</div>
-                    <a href="#checkout" class="btn" style="max-width: 100%;">GIVE ME THE BLUEPRINT & PROMPTS</a>
-                    <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-muted);">One-time payment. Lifetime access. Free future updates.</p>
+                    <a href="https://warriorplus.com/o2/buy/l8dyxd/s8y680/bkgzl9" class="wplus-btn">
+                        <img src="https://warriorplus.com/o2/btn/fn100011001/l8dyxd/s8y680/460214" alt="Buy Now on WarriorPlus">
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- FAQ / RISK -->
     <section class="section">
         <div class="container text-center">
-            <h2>Zero Risk. 100% ROI Potential.</h2>
-            <p style="max-width: 600px; margin: 0 auto 30px auto;">We are so confident in these prompts and systems that if you download the guide, use the tools, and don't feel it saved you dozens of hours and hundreds of dollars, email us within 14 days for a full refund.</p>
+            <h2>Zero Risk. 1-Day Return Policy.</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px auto;">We are so confident in these prompts and systems that we offer a strict 24-hour "No-Questions-Asked" money-back guarantee. If you don't feel it saved you dozens of hours and hundreds of dollars, email us within 1 day of purchase for a full refund.</p>
             <p><strong>Are there hidden fees?</strong> No. The guide focuses strictly on leveraging free AI resources.</p>
             <p><strong>Do I need dropshipping experience?</strong> No. The step-by-step format is designed for complete beginners.</p>
         </div>
     </section>
 
-    <!-- LEGAL DISCLAIMERS -->
+    <!-- LEGAL FOOTER -->
     <div class="legal-footer">
+        <!-- WarriorPlus Affiliate Disclaimer -->
+        <script type="text/javascript" src="https://warriorplus.com/o2/disclaimer/l8dyxd" defer></script>
+        <div class="wplus_spdisclaimer" style="margin-bottom: 20px; font-size: 0.65rem; color: #475569;"></div>
+
         <strong>Income Disclaimer:</strong>
-        <p>This website and the items it distributes contain business strategies, marketing methods and other business advice that, regardless of my/our own results and experience, may not produce the same results (or any results) for you. Maching Gun Method (and its creators) make absolutely no guarantee, expressed or implied, that by following the advice or content available from this web site you will make any money or improve current profits, as there are many factors and variables beyond our control which may impact any given business. Primarily, results will depend on the nature of the product or business model, the conditions of the marketplace, the experience of the individual, and situations and elements that are beyond your control. As with any business endeavour, you assume all risk related to investment based on your own discretion.</p>
+        <p>This website and the items it distributes contain business strategies and advice that, regardless of results, may not produce the same for you. Machine Gun Method makes no guarantee that following this advice will earn you money. Success depends on market conditions and individual effort.</p>
         
         <strong>Liability Disclaimer:</strong>
-        <p>By reading this website or the documents it offers, you assume all risks associated with using the advice given, with a full understanding that you, solely, are responsible for anything that may occur as a result of putting this information into action in any way, and regardless of your interpretation of the advice. You further agree that our company cannot be held responsible in any way for the success or failure of your business as a result of the information provided by our company. It is your responsibility to conduct your own due diligence regarding the safe and successful operation of your business if you intend to apply any of our information in any way to your business operations. In summary, you understand that we make absolutely no guarantees regarding income as a result of applying this information, as well as the fact that you are solely responsible for the results of any action taken on your part as a result of any given information. In addition, for all intents and purposes you agree that our content is to be considered "for entertainment purposes only". Always seek the advice of a professional when making financial, tax or business decisions.</p>
+        <p>By reading this website, you assume all risks. We are not responsible for the success or failure of your business. Content is "for entertainment purposes only." Seek professional financial advice before making decisions.</p>
         
-        <strong>Guarantee Terms:</strong>
-        <p>If this does not work as stated we will return your payment — Refunds are always honored so there is no risk.</p>
+        <strong>Guarantee & Return Terms:</strong>
+        <p>1-Day Return Policy: We offer a strict 24-hour "No-Questions-Asked" money-back guarantee. Because this is a digital product with instant access to proprietary prompts and the PLR license, you have 24 hours from the exact time of purchase to review the materials. If you feel the blueprint is not a fit for your business, simply email support within that 24-hour window for a full refund. After 24 hours, all sales are considered final to prevent the unauthorized distribution of our digital assets.</p>
         
+        <strong>Additional Terms:</strong>
+        <p>By purchasing this product, you are granted a non-exclusive, non-transferable license to use the business strategies and prompts contained herein. While Private Label Rights (PLR) are included, allowing you to rebrand and resell the material, you agree not to claim authorship of the original underlying code, proprietary frameworks, or logic used to develop the Machine Gun Method. All sales are final after the 1-day refund window has closed. The "Zero-Cost Tech Stack" refers to third-party tools that offer free tiers at the time of writing; we are not responsible for future changes to their pricing models, service availability, or terms of use. Use of these prompts and strategies is at your own risk, and you are responsible for ensuring your business complies with the local laws and e-commerce regulations of your specific jurisdiction.</p>
+
         <strong>*Please Note:</strong>
-        <p>Testimonials and examples used are exceptional results, and don't apply to the average purchaser and are not intended to represent or guarantee that anyone will achieve the same or similar results. Each individual's success depends on his or her background, dedication, desire and motivation. As with any business endeavour, there is no guarantee that you will earn any money. This product is not affiliated with or endorsed by YouTube.</p>
+        <p>Testimonials are exceptional results and don't apply to the average purchaser. This product is not affiliated with or endorsed by YouTube, TikTok, or Meta.</p>
         
         <strong>Support</strong>
-        <p>For any questions before or after the sale email dicas82551@hlkes.com</p>
+        <p>For any questions before or after the sale email: dicas82551@hlkes.com</p>
         
         <strong>Privacy policy:</strong>
-        <p>Our privacy policy is simple: we will never share or sell your personal information to any third parties. Your email address and other personal information will only be used to communicate with you about your purchase and to provide updates on the product. We take your privacy seriously and will do everything in our power to protect it.</p>
+        <p>Our privacy policy is simple: we will never share or sell your personal information to any third parties.</p>
     </div>
 
     <footer style="text-align: center; padding: 20px; background: var(--bg-main); border-top: 1px solid var(--border-light);">
@@ -362,8 +363,7 @@
     </footer>
 
     <script>
-        // Terminal Typing Effect
-        const textToType = 'Analyzing TikTok trends...\nFound: "Posture Corrector Pro"\nCompetition: Low | Margin: 85%\nStatus: Writing highly-persuasive product copy...\nDone. Store is ready to launch.';
+        const textToType = 'Analyzing TikTok trends...\nFound: "Viral Product Idea"\nStatus: Writing highly-persuasive product copy...\nDone. Your store is ready to launch.';
         const typeTarget = document.getElementById('typewriter');
         let i = 0;
 
@@ -371,11 +371,8 @@
             if (i < textToType.length) {
                 typeTarget.innerHTML += textToType.charAt(i);
                 i++;
-                let speed = Math.random() * 50 + 30; // Randomize typing speed for realism
-                if(textToType.charAt(i-1) === '\n') speed = 800; // Pause at line breaks
-                setTimeout(typeWriter, speed);
+                setTimeout(typeWriter, 40);
             } else {
-                // Loop the animation after a delay
                 setTimeout(() => {
                     typeTarget.innerHTML = '';
                     i = 0;
@@ -383,8 +380,6 @@
                 }, 5000);
             }
         }
-
-        // Start typing effect slightly after page load
         setTimeout(typeWriter, 1000);
     </script>
 </body>
